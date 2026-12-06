@@ -5,6 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MD Admin Login</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 body {
   background: #101010;
@@ -42,15 +45,57 @@ button {
   border: none;
   font-weight: bold;
 }
+#message {
+  color: #ffbdbd;
+  font-size: 14px;
+}
 </style>
 </head>
+
 <body>
 <div class="login">
   <h2>MD Admin</h2>
   <p>Visual Designer Portfolio</p>
-  <input type="email" placeholder="Your Email">
-  <input type="password" placeholder="Your Password">
-  <button>Login</button>
+
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="Your Email" required>
+    <input id="password" type="password" placeholder="Your Password" required>
+    <button type="submit">Login</button>
+  </form>
+
+  <p id="message"></p>
 </div>
+
+<script>
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL";eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvbXRnZWZtbmJia29peGx6Y2xuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2NjY2MDksImV4cCI6MjExMDI0MjYwOX0.7_r4zhXaKSN9OWjcwYI3TlhFE2nfnK3TpsLgemEBd-4
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY";eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvbXRnZWZtbmJia29peGx6Y2xuIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NDY2NjYwOSwiZXhwIjoyMTEwMjQyNjA5fQ.adu0-pJl3yVOpkrlJytSp8NUvwPnzbM3Ul6TZipk0qU
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  message.textContent = "Logging in...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Email ya password check karein.";
+    return;
+  }
+
+  message.textContent = "Login successful!";
+});
+</script>
 </body>
 </html>
